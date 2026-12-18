@@ -1,0 +1,43 @@
+name: folio
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${FOLIO_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_USER: taskflow
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: folio
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: folio
+      MYSQL_USER: taskflow
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+volumes:
+  mysql-data:

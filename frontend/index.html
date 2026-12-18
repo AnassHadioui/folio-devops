@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173229">
+  <title>Folio · Bibliothèque</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="frame bar">
+    <a class="brand" href="#catalogue"><span aria-hidden="true">f.</span> Folio</a>
+    <nav aria-label="Navigation principale"><a href="#catalogue" id="catalogue-link">Catalogue</a><a href="#reservations" id="reservations-link">Réservations <span id="reservation-count" hidden></span></a></nav>
+  </div></header>
+  <main class="frame">
+    <div id="load-error" class="notice" hidden><span id="load-message"></span><button id="retry" class="button outline" type="button">Réessayer</button></div>
+    <div id="catalogue">
+      <section class="hero" aria-labelledby="feature-title">
+        <div class="hero-content">
+          <p class="hero-label">À la une · Science-fiction</p>
+          <h1 id="feature-title">L’univers de<br><i>Dune.</i></h1>
+          <p class="hero-description">Sur Arrakis, une planète désertique, le contrôle d’une épice rare décide du destin des grandes maisons.</p>
+          <div class="hero-actions"><button type="button" id="feature-reserve" class="button gold" disabled>Réserver Dune <span aria-hidden="true">↗</span></button><span id="feature-stock"></span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring"></div>
+          <div class="cover sand hero-cover"><span class="cover-author">Frank Herbert</span><span class="cover-title">DUNE</span></div>
+        </div>
+      </section>
+      <section class="collection" aria-labelledby="catalogue-title">
+        <header class="section-heading">
+          <div><h2 id="catalogue-title">Le catalogue</h2><p id="book-count" role="status">Chargement de la collection…</p></div>
+          <div class="filters">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur"></label>
+            <select id="category" aria-label="Genre"><option value="">Tous les genres</option></select>
+          </div>
+        </header>
+        <div id="books" class="book-grid"></div>
+      </section>
+    </div>
+    <section id="reservations" class="desk" aria-labelledby="desk-title" hidden>
+      <header class="section-heading"><div><h1 id="desk-title">Réservations</h1><p>Suivez les retraits et les retours des exemplaires.</p></div><a class="button solid" href="#catalogue">Parcourir le catalogue <span aria-hidden="true">↗</span></a></header>
+      <div id="ledger" class="ledger"></div>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form">
+      <header class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" class="close" data-close aria-label="Fermer">×</button></header>
+      <p id="dialog-book"></p>
+      <label id="reader-field">Nom du lecteur<input id="reader" required maxlength="100" autocomplete="name"></label>
+      <label id="status-field">Statut<select id="status"></select></label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <footer><button type="button" class="button outline" data-close>Fermer</button><button type="submit" class="button solid" id="submit"></button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
